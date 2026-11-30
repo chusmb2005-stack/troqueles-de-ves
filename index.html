@@ -331,14 +331,8 @@ document.documentElement.setAttribute("data-theme",t)})();
     </div>
 
     <div class="mapbox">
-      <div class="map-ph" id="map-ph">
-        <div>
-          <svg width="44" height="44" aria-hidden="true" style="margin:0 auto .6rem;color:var(--teal-ink)"><use href="#i-pin"/></svg>
-          <p><strong data-d="direccionCompleta">Pol. Ind. L'Alfaç, C/ Cádiz, 66, 03440 Ibi (Alicante)</strong></p>
-          <p>El mapa de OpenStreetMap solo se carga si lo pides, para no enviar tus datos a terceros sin necesidad.</p>
-          <button class="btn btn-call" type="button" id="cargar-mapa">Cargar mapa</button>
-        </div>
-      </div>
+      <iframe id="mapa" title="Mapa de la ubicación de Troqueles deVes en OpenStreetMap" loading="lazy" referrerpolicy="no-referrer" width="600" height="380"></iframe>
+      <noscript><p style="padding:1.2rem">Mapa no disponible sin JavaScript. Dirección: Pol. Ind. L'Alfaç, C/ Cádiz, 66, 03440 Ibi (Alicante).</p></noscript>
       <div class="map-links"><a data-link="osm" href="https://www.openstreetmap.org/" rel="noopener">Abrir en OpenStreetMap</a><a data-link="gmaps" href="https://www.google.com/maps" rel="noopener">Abrir en Google Maps</a></div>
     </div>
   </div>

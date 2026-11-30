@@ -205,14 +205,10 @@
     form.addEventListener("submit", function (e) { e.preventDefault(); });
   }
 
-  /* ---- 6. Mapa OpenStreetMap: se carga solo si el visitante lo pide ---- */
-  var mapBtn = $("#cargar-mapa");
-  if (mapBtn) mapBtn.addEventListener("click", function () {
+  /* ---- 6. Mapa OpenStreetMap (carga diferida: el navegador lo pide al acercarse a la sección) ---- */
+  var mapa = $("#mapa");
+  if (mapa) {
     var d = 0.004, bbox = [dir.lon - d * 1.6, dir.lat - d, dir.lon + d * 1.6, dir.lat + d].join(",");
-    var ifr = document.createElement("iframe");
-    ifr.src = "https://www.openstreetmap.org/export/embed.html?bbox=" + bbox + "&layer=mapnik&marker=" + dir.lat + "," + dir.lon;
-    ifr.title = "Mapa de la ubicación de " + D.nombreComercial + " en OpenStreetMap"; ifr.loading = "lazy";
-    ifr.referrerPolicy = "no-referrer";
-    var ph = $("#map-ph"); ph.parentNode.replaceChild(ifr, ph);
-  });
+    mapa.src = "https://www.openstreetmap.org/export/embed.html?bbox=" + bbox + "&layer=mapnik&marker=" + dir.lat + "," + dir.lon;
+  }
 })();

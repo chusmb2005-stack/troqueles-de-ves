@@ -265,3 +265,9 @@ a.ccard:hover{border-color:var(--teal)}
 .back{display:inline-block;margin-bottom:1rem;font-weight:700}
 
 @media print{.site-header,.wa-float,.site-footer .cta-row{display:none}}
+
+/* Robustez en pantallas muy estrechas */
+.zona>*,.about>*,.contact-grid>*,.mat>*,.hero-grid>*,.fgrid>*{min-width:0}
+.facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fact{overflow-wrap:anywhere}
+@media (max-width:380px){.facts{grid-template-columns:1fr}.cta-row .btn{flex:1 1 100%;justify-content:center}}
