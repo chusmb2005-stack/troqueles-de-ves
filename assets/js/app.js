@@ -154,13 +154,22 @@
     });
   }
 
-  var header = $(".site-header");
+  var header = $(".site-header"), toTop = $("#to-top");
+  // Botón «volver arriba»: sube al principio y deja el foco en el logo (para quien navega con teclado)
+  if (toTop) toTop.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: reduceMotion.matches ? "auto" : "smooth" });
+    var logo = $(".site-header .logo"); if (logo) logo.focus({ preventScroll: true });
+  });
   if (header) {
     var ticking = false;
     var onScroll = function () {
       if (ticking) return;
       ticking = true;
-      requestAnimationFrame(function () { header.classList.toggle("is-scrolled", window.scrollY > 8); ticking = false; });
+      requestAnimationFrame(function () {
+        header.classList.toggle("is-scrolled", window.scrollY > 8);
+        if (toTop) toTop.classList.toggle("show", window.scrollY > 600);
+        ticking = false;
+      });
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
