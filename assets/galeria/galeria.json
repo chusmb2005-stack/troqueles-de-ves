@@ -1,0 +1,79 @@
+{
+  "_ayuda": "Para usar fotos reales: guarda la foto en assets/galeria/ y cambia 'archivo' (y pon 'placeholder': false). Categorías válidas: cartonaje, etiquetas, termoconformados, muestras. 'alt' describe la imagen.",
+  "categorias": [
+    {
+      "id": "cartonaje",
+      "nombre": "Cartonaje y embalaje"
+    },
+    {
+      "id": "etiquetas",
+      "nombre": "Etiquetas adhesivas"
+    },
+    {
+      "id": "termoconformados",
+      "nombre": "Termoconformados"
+    },
+    {
+      "id": "muestras",
+      "nombre": "Muestras y prototipos"
+    }
+  ],
+  "items": [
+    {
+      "titulo": "Troquel para caja plegable",
+      "categoria": "cartonaje",
+      "archivo": "assets/galeria/cartonaje-1.svg",
+      "alt": "Ilustración de ejemplo: Troquel para caja plegable",
+      "placeholder": true
+    },
+    {
+      "titulo": "Base de troquel con cuchillas y gomas",
+      "categoria": "cartonaje",
+      "archivo": "assets/galeria/cartonaje-2.svg",
+      "alt": "Ilustración de ejemplo: Base de troquel con cuchillas y gomas",
+      "placeholder": true
+    },
+    {
+      "titulo": "Troquel para etiquetas en plancha",
+      "categoria": "etiquetas",
+      "archivo": "assets/galeria/etiquetas-1.svg",
+      "alt": "Ilustración de ejemplo: Troquel para etiquetas en plancha",
+      "placeholder": true
+    },
+    {
+      "titulo": "Etiquetas adhesivas en bobina",
+      "categoria": "etiquetas",
+      "archivo": "assets/galeria/etiquetas-2.svg",
+      "alt": "Ilustración de ejemplo: Etiquetas adhesivas en bobina",
+      "placeholder": true
+    },
+    {
+      "titulo": "Contorno para blíster termoconformado",
+      "categoria": "termoconformados",
+      "archivo": "assets/galeria/termoconformados-1.svg",
+      "alt": "Ilustración de ejemplo: Contorno para blíster termoconformado",
+      "placeholder": true
+    },
+    {
+      "titulo": "Estuche termoconformado tipo concha",
+      "categoria": "termoconformados",
+      "archivo": "assets/galeria/termoconformados-2.svg",
+      "alt": "Ilustración de ejemplo: Estuche termoconformado tipo concha",
+      "placeholder": true
+    },
+    {
+      "titulo": "Muestra cortada con plotter y marcas de registro",
+      "categoria": "muestras",
+      "archivo": "assets/galeria/muestras-1.svg",
+      "alt": "Ilustración de ejemplo: Muestra cortada con plotter y marcas de registro",
+      "placeholder": true
+    },
+    {
+      "titulo": "Prototipo de caja en cartón",
+      "categoria": "muestras",
+      "archivo": "assets/galeria/muestras-2.svg",
+      "alt": "Ilustración de ejemplo: Prototipo de caja en cartón",
+      "placeholder": true
+    }
+  ]
+}

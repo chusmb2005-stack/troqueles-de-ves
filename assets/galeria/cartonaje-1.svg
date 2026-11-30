@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b3f54"/><stop offset="1" stop-color="#1c2a38"/></linearGradient>
+<pattern id="p" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#ffffff" stroke-opacity=".05"/></pattern></defs>
+<rect width="400" height="300" fill="url(#g)"/><rect width="400" height="300" fill="url(#p)"/>
+<path d="M150 40H250V90H320V170H250V230H150V170H80V90H150Z" fill="#d9e3ec" fill-opacity=".10" stroke="#38AC93" stroke-width="3" stroke-linejoin="round"/>
+<path d="M150 90H250M150 170H250M150 90V170M250 90V170" fill="none" stroke="#e8eef4" stroke-width="2" stroke-dasharray="7 5" stroke-opacity=".8"/>
+<path d="M165 40V52M235 40V52" stroke="#38AC93" stroke-width="3"/><circle cx="200" cy="130" r="14" fill="none" stroke="#38AC93" stroke-width="3"/>
+<text x="14" y="288" font-family="Segoe UI,Arial,sans-serif" font-size="11" fill="#c5d2de" fill-opacity=".7" letter-spacing="1.5">ILUSTRACIÓN DE EJEMPLO</text></svg>

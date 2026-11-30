@@ -1,0 +1,3 @@
+﻿User-agent: *
+Allow: /
+Sitemap: https://chusmb2005-stack.github.io/troqueles-de-ves/sitemap.xml
