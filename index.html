@@ -25,7 +25,7 @@
 if(t!=="dark"&&t!=="light"){t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}
 document.documentElement.setAttribute("data-theme",t)})();
 </script>
-<link rel="stylesheet" href="assets/css/estilos.css?v=4">
+<link rel="stylesheet" href="assets/css/estilos.css?v=5">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -104,7 +104,7 @@ document.documentElement.setAttribute("data-theme",t)})();
          Las cuchillas (x=185 y x=335) y los hendidos (x=230 y x=290) caen justo sobre
          las líneas de corte y de pliegue de la pieza de abajo. -->
     <figure class="die-fig" id="die-fig">
-      <svg class="die" viewBox="0 -20 520 520" role="img" aria-labelledby="die-t">
+      <svg class="die" viewBox="0 -142 520 642" role="img" aria-labelledby="die-t">
         <title id="die-t">Animación: la troqueladora baja el troquel, las cuchillas cortan y las reglas hienden el cartón ondulado, se expulsa el sobrante y la pieza resultante se pliega como una caja</title>
         <defs>
           <clipPath id="die-clip"><rect x="54" y="226" width="412" height="44"/></clipPath>
@@ -116,8 +116,8 @@ document.documentElement.setAttribute("data-theme",t)})();
 
         <g class="frame">
           <!-- columnas y bancada -->
-          <rect x="26" y="6" width="28" height="296" fill="#2b3b4b"/><rect x="466" y="6" width="28" height="296" fill="#2b3b4b"/>
-          <rect x="50" y="6" width="4" height="296" fill="#4a6178"/><rect x="466" y="6" width="4" height="296" fill="#4a6178"/>
+          <rect x="26" y="-20" width="28" height="322" fill="#2b3b4b"/><rect x="466" y="-20" width="28" height="322" fill="#2b3b4b"/>
+          <rect x="50" y="0" width="4" height="302" fill="#4a6178"/><rect x="466" y="0" width="4" height="302" fill="#4a6178"/>
           <rect x="16" y="286" width="488" height="26" rx="3" fill="#34495c"/><rect x="16" y="286" width="488" height="4" fill="#4d667e"/>
           <rect x="70" y="262" width="380" height="24" fill="#7d97b1"/><rect x="70" y="262" width="380" height="2.5" fill="#a9bfd3"/>
           <!-- contrahendidos (canales de la bancada bajo las reglas de hendir) -->
@@ -148,8 +148,17 @@ document.documentElement.setAttribute("data-theme",t)})();
 
           <!-- cabezal móvil: vástagos, platina, base de madera, gomas y cuchillas -->
           <g class="head">
-            <rect x="204" y="-18" width="16" height="30" fill="#9fb6cb"/><rect x="300" y="-18" width="16" height="30" fill="#9fb6cb"/>
-            <rect x="204" y="-18" width="4" height="30" fill="#c9d8e6"/><rect x="300" y="-18" width="4" height="30" fill="#c9d8e6"/>
+            <!-- vástagos de los cilindros (cromados) y su unión a la platina -->
+            <rect x="204" y="-124" width="16" height="136" fill="#9fb6cb"/><rect x="300" y="-124" width="16" height="136" fill="#9fb6cb"/>
+            <rect x="204" y="-124" width="4" height="136" fill="#d9e5ef"/><rect x="300" y="-124" width="4" height="136" fill="#d9e5ef"/>
+            <rect x="216" y="-124" width="4" height="136" fill="#7f97ad"/><rect x="312" y="-124" width="4" height="136" fill="#7f97ad"/>
+            <rect x="198" y="2" width="28" height="7" rx="1.5" fill="#3c5166"/><rect x="294" y="2" width="28" height="7" rx="1.5" fill="#3c5166"/>
+            <!-- casquillos guía: abrazan las columnas y se deslizan por ellas -->
+            <rect x="54" y="16" width="18" height="16" fill="#41596f"/><rect x="448" y="16" width="18" height="16" fill="#41596f"/>
+            <rect x="20" y="6" width="40" height="38" rx="2.5" fill="#51708d"/><rect x="460" y="6" width="40" height="38" rx="2.5" fill="#51708d"/>
+            <rect x="20" y="6" width="40" height="4" rx="2" fill="#7b9bb8"/><rect x="460" y="6" width="40" height="4" rx="2" fill="#7b9bb8"/>
+            <rect x="20" y="40" width="40" height="4" rx="2" fill="#38AC93"/><rect x="460" y="40" width="40" height="4" rx="2" fill="#38AC93"/>
+            <g fill="#2e4054"><circle cx="30" cy="25" r="2.6"/><circle cx="50" cy="25" r="2.6"/><circle cx="470" cy="25" r="2.6"/><circle cx="490" cy="25" r="2.6"/></g>
             <rect x="70" y="8" width="380" height="34" rx="2" fill="#51708d"/><rect x="70" y="8" width="380" height="4" fill="#7b9bb8"/><rect x="70" y="38" width="380" height="4" fill="#38AC93"/>
             <g fill="#2e4054"><circle cx="92" cy="25" r="4"/><circle cx="150" cy="25" r="4"/><circle cx="210" cy="25" r="4"/><circle cx="310" cy="25" r="4"/><circle cx="370" cy="25" r="4"/><circle cx="430" cy="25" r="4"/></g>
             <g fill="#7f9bb6"><circle cx="92" cy="25" r="1.6"/><circle cx="150" cy="25" r="1.6"/><circle cx="210" cy="25" r="1.6"/><circle cx="310" cy="25" r="1.6"/><circle cx="370" cy="25" r="1.6"/><circle cx="430" cy="25" r="1.6"/></g>
@@ -174,6 +183,26 @@ document.documentElement.setAttribute("data-theme",t)})();
           <!-- travesaño superior -->
           <rect x="26" y="-20" width="468" height="20" fill="#2b3b4b"/><rect x="26" y="-2" width="468" height="3" fill="#4a6178"/>
           <rect x="190" y="-20" width="44" height="20" fill="#3c5166"/><rect x="286" y="-20" width="44" height="20" fill="#3c5166"/>
+
+          <!-- cilindros hidráulicos fijos sobre la viga: dentro corre el vástago que empuja el cabezal -->
+          <g class="cylinders">
+            <rect x="194" y="-126" width="36" height="106" rx="3" fill="#41596f"/><rect x="290" y="-126" width="36" height="106" rx="3" fill="#41596f"/>
+            <rect x="197" y="-126" width="6" height="106" fill="#6f8ca7" opacity=".7"/><rect x="293" y="-126" width="6" height="106" fill="#6f8ca7" opacity=".7"/>
+            <rect x="222" y="-126" width="5" height="106" fill="#2e4054" opacity=".6"/><rect x="318" y="-126" width="5" height="106" fill="#2e4054" opacity=".6"/>
+            <rect x="188" y="-132" width="48" height="10" rx="2" fill="#2b3b4b"/><rect x="284" y="-132" width="48" height="10" rx="2" fill="#2b3b4b"/>
+            <rect x="188" y="-30" width="48" height="10" rx="2" fill="#2b3b4b"/><rect x="284" y="-30" width="48" height="10" rx="2" fill="#2b3b4b"/>
+            <g fill="#7f9bb6"><circle cx="193" cy="-127" r="1.6"/><circle cx="231" cy="-127" r="1.6"/><circle cx="289" cy="-127" r="1.6"/><circle cx="327" cy="-127" r="1.6"/>
+            <circle cx="193" cy="-25" r="1.6"/><circle cx="231" cy="-25" r="1.6"/><circle cx="289" cy="-25" r="1.6"/><circle cx="327" cy="-25" r="1.6"/></g>
+          </g>
+          <!-- tuberías y grupo hidráulico con manómetro -->
+          <path d="M212 -132V-138H308V-132M308 -138H436V-66" fill="none" stroke="#2b3b4b" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M212 -132V-138H308V-132M308 -138H436V-66" fill="none" stroke="#4a6178" stroke-width="1.5" stroke-linejoin="round"/>
+          <rect x="400" y="-66" width="76" height="46" rx="3" fill="#34495c"/><rect x="400" y="-66" width="76" height="4" rx="2" fill="#4d667e"/>
+          <path d="M452 -56v26M458 -56v26M464 -56v26" stroke="#2b3b4b" stroke-width="2"/>
+          <circle cx="421" cy="-43" r="12" fill="#e8eef4" stroke="#2b3b4b" stroke-width="2.5"/>
+          <path d="M412 -43a9 9 0 0 1 18 0" fill="none" stroke="#38AC93" stroke-width="2" stroke-dasharray="2 2.2"/>
+          <polygon class="needle" points="419.8,-43 422.2,-43 421,-53" fill="#b3261e"/>
+          <circle cx="421" cy="-43" r="2" fill="#2b3b4b"/>
         </g>
 
         <!-- líneas de proyección (de la cuchilla a la pieza) y línea de sección A–A -->
@@ -448,7 +477,7 @@ document.documentElement.setAttribute("data-theme",t)})();
 <a class="wa-float" data-link="wa" href="https://wa.me/34625121789" aria-label="Escribir por WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
 
 <noscript><p style="padding:1rem;text-align:center;background:#fff3c4;color:#222">Algunas funciones (galería, filtros, datos de contacto actualizados) necesitan JavaScript. Teléfono: 965 55 30 36 · WhatsApp: 625 12 17 89 · troquelesdeves@gmail.com</p></noscript>
-<script src="datos.js?v=4"></script>
-<script src="assets/js/app.js?v=4"></script>
+<script src="datos.js?v=5"></script>
+<script src="assets/js/app.js?v=5"></script>
 </body>
 </html>

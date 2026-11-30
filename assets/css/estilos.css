@@ -113,7 +113,7 @@ section{padding:clamp(3.5rem,7vw,6rem) 0}
 /* ---- Animación del troquel (portada) ----
    Un ciclo de --t. Hitos: 6-27% baja el cabezal, 27% corte, 36-50% sube,
    46-56% expulsión del sobrante, 58-81% plegado de la caja, 82-100% sale la pieza y entra otra hoja. */
-.die-fig{margin:0;position:relative;width:100%;max-width:520px;margin-inline:auto}
+.die-fig{margin:0;position:relative;width:100%;max-width:470px;margin-inline:auto}
 .die{--t:10s;width:100%;height:auto;overflow:visible}
 .die *{transform-box:fill-box}
 .die .head,.die .sheet,.die .frame{transform-box:view-box}
@@ -136,6 +136,7 @@ section{padding:clamp(3.5rem,7vw,6rem) 0}
 .die .flap-t{transform-origin:50% 100%}.die .flap-b{transform-origin:50% 0}
 .die .flap-l{transform-origin:100% 50%}.die .flap-r{transform-origin:0 50%}
 .die .shade{fill:#1b2733;opacity:0;animation:die-shade var(--t) infinite}
+.die .needle{transform-origin:50% 100%;transform:rotate(-60deg);animation:die-needle var(--t) infinite}
 /* pausa: botón del usuario, o automática fuera de pantalla / pestaña oculta */
 .die-fig.is-paused .die *,.die-fig.is-off .die *{animation-play-state:paused}
 
@@ -147,6 +148,7 @@ section{padding:clamp(3.5rem,7vw,6rem) 0}
   50%,100%{transform:translateY(0)}}
 @keyframes die-rubber{0%,24%{transform:scaleY(1);animation-timing-function:linear}27%,33%{transform:scaleY(.715);animation-timing-function:linear}36%,100%{transform:scaleY(1)}}
 @keyframes die-squash{0%,26%{transform:scaleY(1)}28%,33%{transform:scaleY(.96)}37%,100%{transform:scaleY(1)}}
+@keyframes die-needle{0%,22%{transform:rotate(-60deg)}27%{transform:rotate(55deg)}29%{transform:rotate(42deg)}33%{transform:rotate(50deg)}38%,100%{transform:rotate(-60deg)}}
 @keyframes die-shake{0%,27%{transform:none}27.6%{transform:translateY(1.6px)}28.4%{transform:translateY(-.8px)}29.2%,100%{transform:none}}
 @keyframes die-flash{0%,26.5%{opacity:0}27.5%{opacity:1}31%,100%{opacity:0}}
 @keyframes die-mark{0%,26.5%{opacity:0}27.5%,89.9%{opacity:1}90%,100%{opacity:0}}
