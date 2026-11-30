@@ -197,6 +197,50 @@
     }
   }
 
+  /* ---- 4b. Plano interactivo: cada línea de la sección A–A resalta su línea del plano y su cuchilla o regla ---- */
+  var dieSvg = $(".die");
+  if (dieSvg) {
+    var tip = $(".hl-tip", dieSvg), tipT = tip && $("text", tip), activa = null;
+    var marcar = function (l, texto) {
+      if (l === activa) return;
+      activa = l;
+      dieSvg.classList.toggle("hl-on", !!l);
+      $$("[data-l]", dieSvg).forEach(function (el) {
+        if (!el.classList.contains("hit")) el.classList.toggle("on", el.getAttribute("data-l") === l);
+      });
+      if (tip) { tip.classList.toggle("on", !!l); if (l) tipT.textContent = texto; }
+    };
+    $$(".hit", dieSvg).forEach(function (h) {
+      var ir = function () { marcar(h.getAttribute("data-l"), h.getAttribute("data-t")); };
+      h.addEventListener("pointerenter", ir);
+      h.addEventListener("pointerdown", function (e) {           // en pantallas táctiles: tocar enciende / apaga
+        if (e.pointerType !== "mouse") { e.preventDefault(); if (activa === h.getAttribute("data-l")) marcar(null); else ir(); }
+      });
+    });
+    dieSvg.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") marcar(null); });
+  }
+
+  /* ---- 4c. Cifras de «Nosotros»: cuentan desde 0 al aparecer ---- */
+  var cifras = $$(".fact [data-anios], .fact [data-count]");
+  if (cifras.length && hasIO && !reduceMotion.matches) {
+    cifras.forEach(function (el) { el.setAttribute("data-fin", el.textContent); el.textContent = "0"; });
+    var cuentaIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        cuentaIO.unobserve(e.target);
+        var el = e.target, fin = parseInt(el.getAttribute("data-fin"), 10) || 0, t0 = null, dur = 1100;
+        var paso = function (t) {
+          if (t0 === null) t0 = t;
+          var k = Math.min(1, (t - t0) / dur), suave = 1 - Math.pow(1 - k, 3);
+          el.textContent = Math.round(fin * suave);
+          if (k < 1) requestAnimationFrame(paso);
+        };
+        requestAnimationFrame(paso);
+      });
+    }, { threshold: 0.6 });
+    cifras.forEach(function (el) { cuentaIO.observe(el); });
+  }
+
   /* ---- 5. Aparición suave al hacer scroll ---- */
   var revealIO = null;
   if (hasIO && !reduceMotion.matches) {
@@ -204,13 +248,13 @@
       es.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add("in"); revealIO.unobserve(e.target); }
       });
-    }, { rootMargin: "0px 0px -8% 0px" });
+    }, { rootMargin: "0px 0px 15% 0px" });   // se activa antes de entrar en pantalla: nunca se ven tarjetas a medio aparecer
   }
   function reveal(els) {
     if (!revealIO) return;
     els.forEach(function (el, i) {
       el.classList.add("rv");
-      el.style.setProperty("--rv-d", (i % 4) * 0.07 + "s");   // pequeño escalonado entre hermanos
+      el.style.setProperty("--rv-d", (i % 4) * 0.05 + "s");   // pequeño escalonado entre hermanos
       revealIO.observe(el);
     });
   }
@@ -220,7 +264,7 @@
   /* ---- 6. Galería ---- */
   var galEl = $("#galeria-lista"), filt = $("#filtros"), galEstado = $("#gal-estado");
   if (galEl && filt) {
-    fetch("assets/galeria/galeria.json")
+    fetch("assets/galeria/galeria.json", { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function (g) {
         var nombres = {};
@@ -246,25 +290,118 @@
         });
 
         galEl.textContent = "";
-        g.items.forEach(function (it) {
+        g.items.forEach(function (it, i) {
           var li = document.createElement("li"); li.setAttribute("data-cat", it.categoria);
+          var btn = document.createElement("button"); btn.type = "button"; btn.className = "gal-open";
+          btn.setAttribute("data-i", i);
+          btn.setAttribute("aria-haspopup", "dialog");
           var img = document.createElement("img");
           img.src = it.archivo; img.alt = it.alt || it.titulo;
           img.loading = "lazy"; img.decoding = "async"; img.width = 400; img.height = 300;
-          var cap = document.createElement("div"); cap.className = "cap";
+          var cap = document.createElement("span"); cap.className = "cap";
           var b = document.createElement("b"); b.textContent = it.titulo;
           var sp = document.createElement("span");
           sp.textContent = (nombres[it.categoria] || it.categoria) + (it.placeholder ? " · ilustración de ejemplo" : "");
           cap.appendChild(b); cap.appendChild(sp);
-          li.appendChild(img); li.appendChild(cap);
+          var n = (it.proceso || []).length;
+          if (n) {
+            var ver = document.createElement("span"); ver.className = "gal-ver";
+            ver.textContent = "Ver el proceso · " + n + " pasos →";
+            cap.appendChild(ver);
+          }
+          btn.appendChild(img); btn.appendChild(cap);
+          li.appendChild(btn);
           galEl.appendChild(li);
         });
         reveal($$("li", galEl));
+        galEl.addEventListener("click", function (e) {
+          var b = e.target.closest(".gal-open"); if (!b) return;
+          abrirVisor(g.items[+b.getAttribute("data-i")], nombres, b);
+        });
       })
       .catch(function () {
         filt.textContent = "";
         galEl.innerHTML = '<li class="gal-error">No se ha podido cargar la galería. Si abres la web desde un archivo local, usa un servidor (por ejemplo <code>python -m http.server</code>).</li>';
       });
+  }
+
+  /* ---- 6b. Visor de un trabajo: fotos del proceso paso a paso ----
+     Cada paso muestra su foto real (galeria.json -> proceso[].archivo) o, si aún no hay, un hueco «foto pendiente». */
+  var visor = $("#visor"), vActual = null, vPaso = 0, vOrigen = null;
+  function abrirVisor(it, nombres, origen) {
+    if (!visor || !it) return;
+    vActual = it; vOrigen = origen; vPaso = 0;
+    $("#visor-t").textContent = it.titulo;
+    $("#visor-cat").textContent = nombres[it.categoria] || it.categoria;
+    var ol = $("#visor-pasos"); ol.textContent = "";
+    (it.proceso || []).forEach(function (p, i) {
+      var li = document.createElement("li");
+      var b = document.createElement("button"); b.type = "button"; b.setAttribute("data-paso", i);
+      if (p.archivo) {
+        var im = document.createElement("img"); im.src = p.archivo; im.alt = ""; im.loading = "lazy"; im.decoding = "async";
+        b.appendChild(im);
+      } else {
+        var ph = document.createElement("span"); ph.className = "mini-ph"; ph.textContent = i + 1; b.appendChild(ph);
+      }
+      var t = document.createElement("span"); t.className = "mini-t"; t.textContent = p.paso;
+      b.appendChild(t);
+      li.appendChild(b); ol.appendChild(li);
+    });
+    mostrarPaso(0);
+    if (typeof visor.showModal === "function") visor.showModal(); else visor.setAttribute("open", "");
+    document.documentElement.classList.add("visor-abierto");
+  }
+  function mostrarPaso(i) {
+    var pasos = vActual.proceso || [];
+    if (!pasos.length) return;
+    vPaso = (i + pasos.length) % pasos.length;
+    var p = pasos[vPaso], caja = $("#visor-foto");
+    caja.textContent = "";
+    if (p.archivo) {
+      var im = document.createElement("img"); im.src = p.archivo; im.alt = p.alt || p.paso; im.decoding = "async";
+      caja.appendChild(im);
+    } else {
+      // Hueco honesto: la ilustración del trabajo, atenuada, con el aviso de que falta la foto real
+      var ph = document.createElement("div"); ph.className = "visor-ph";
+      var fondo = document.createElement("img"); fondo.src = vActual.archivo; fondo.alt = "";
+      var aviso = document.createElement("div"); aviso.className = "visor-ph-t";
+      var n = document.createElement("b"); n.textContent = "Foto real pendiente";
+      var pend = document.createElement("span"); pend.className = "pendiente";
+      pend.textContent = "[COMPLETAR: foto de «" + p.paso + "»]";
+      aviso.appendChild(n); aviso.appendChild(pend);
+      ph.appendChild(fondo); ph.appendChild(aviso); caja.appendChild(ph);
+    }
+    $("#visor-n").textContent = "Paso " + (vPaso + 1) + " de " + pasos.length;
+    $("#visor-paso").textContent = p.paso;
+    $("#visor-texto").textContent = p.texto || "";
+    $$("#visor-pasos button").forEach(function (b, j) {
+      if (j === vPaso) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+    });
+    var unico = pasos.length < 2;
+    $$(".visor-nav", visor).forEach(function (b) { b.hidden = unico; });
+  }
+  if (visor) {
+    visor.addEventListener("click", function (e) {
+      if (e.target === visor || e.target.closest("[data-cerrar]")) { visor.close(); return; }   // clic fuera o en la X
+      var nav = e.target.closest(".visor-nav"); if (nav) { mostrarPaso(vPaso + +nav.getAttribute("data-dir")); return; }
+      var mini = e.target.closest("[data-paso]"); if (mini) mostrarPaso(+mini.getAttribute("data-paso"));
+    });
+    visor.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { mostrarPaso(vPaso + 1); e.preventDefault(); }
+      if (e.key === "ArrowLeft") { mostrarPaso(vPaso - 1); e.preventDefault(); }
+    });
+    // Deslizar con el dedo en el móvil
+    var x0 = null;
+    visor.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    visor.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) mostrarPaso(vPaso + (dx < 0 ? 1 : -1));
+    });
+    visor.addEventListener("close", function () {
+      document.documentElement.classList.remove("visor-abierto");
+      if (vOrigen) vOrigen.focus();
+    });
   }
 
   /* ---- 7. Formulario de presupuesto (sin servidor: prepara el mensaje en WhatsApp o correo) ---- */

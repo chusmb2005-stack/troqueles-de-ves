@@ -1,5 +1,5 @@
 {
-  "_ayuda": "Para usar fotos reales: guarda la foto en assets/galeria/ y cambia 'archivo' (y pon 'placeholder': false). Categorías válidas: cartonaje, etiquetas, termoconformados, muestras. 'alt' describe la imagen.",
+  "_ayuda": "Galería. Cada trabajo se abre en un visor con los pasos de su 'proceso'. Para poner una foto real de un paso: guárdala en assets/galeria/ (JPG o WebP, unos 1600 px de ancho) y escribe su ruta en 'archivo' (por ejemplo assets/galeria/caja-1-cuchillas.jpg) y una descripción corta en 'alt'. Si 'archivo' está vacío se muestra 'foto pendiente'. Para la miniatura de la galería: cambia 'archivo' del trabajo y pon 'placeholder': false. Puedes añadir, quitar o renombrar pasos. Categorías válidas: cartonaje, etiquetas, termoconformados, muestras.",
   "categorias": [
     {
       "id": "cartonaje",
@@ -24,56 +24,332 @@
       "categoria": "cartonaje",
       "archivo": "assets/galeria/cartonaje-1.svg",
       "alt": "Ilustración de ejemplo: Troquel para caja plegable",
-      "placeholder": true
+      "placeholder": true,
+      "descripcion": "",
+      "proceso": [
+        {
+          "paso": "Plano del troquel",
+          "texto": "Se dibuja el plano con las líneas de corte y de hendido a la medida exacta de la pieza.",
+          "archivo": "",
+          "alt": ""
+        },
+        {
+          "paso": "Base de madera",
+          "texto": "Se cortan en la base las ranuras donde irán las cuchillas y las reglas.",
+          "archivo": "",
+          "alt": ""
+        },
+        {
+          "paso": "Cuchillas y hendidos",
+          "texto": "Se doblan las cuchillas y las reglas de hendir con la forma del plano y se encajan en la base.",
+          "archivo": "",
+          "alt": ""
+        },
+        {
+          "paso": "Gomas expulsoras",
+          "texto": "Se colocan las gomas que expulsan la pieza y el sobrante después de cada golpe.",
+          "archivo": "",
+          "alt": ""
+        },
+        {
+          "paso": "Prueba de corte",
+          "texto": "Se prueba el troquel y se ajusta hasta que corta y hiende limpio.",
+          "archivo": "",
+          "alt": ""
+        },
+        {
+          "paso": "Troquel terminado",
+          "texto": "El troquel listo para entregar, junto a la pieza que corta.",
+          "archivo": "",
+          "alt": ""
+        }
+      ]
     },
     {
       "titulo": "Base de troquel con cuchillas y gomas",
       "categoria": "cartonaje",
       "archivo": "assets/galeria/cartonaje-2.svg",
       "alt": "Ilustración de ejemplo: Base de troquel con cuchillas y gomas",
-      "placeholder": true
+      "placeholder": true,
+      "descripcion": "",
+      "proceso": [
+        {
+          "paso": "Plano del troquel",
+          "texto": "Se dibuja el plano con las líneas de corte y de hendido a la medida exacta de la pieza.",
+          "archivo": "",
+          "alt": ""
+        },
+        {
+          "paso": "Base de madera",
+          "texto": "Se cortan en la base las ranuras donde irán las cuchillas y las reglas.",
+          "archivo": "",
+          "alt": ""
+        },
+        {
+          "paso": "Cuchillas y hendidos",
+          "texto": "Se doblan las cuchillas y las reglas de hendir con la forma del plano y se encajan en la base.",
+          "archivo": "",
+          "alt": ""
+        },
+        {
+          "paso": "Gomas expulsoras",
+          "texto": "Se colocan las gomas que expulsan la pieza y el sobrante después de cada golpe.",
+          "archivo": "",
+          "alt": ""
+        },
+        {
+          "paso": "Prueba de corte",
+          "texto": "Se prueba el troquel y se ajusta hasta que corta y hiende limpio.",
+          "archivo": "",
+          "alt": ""
+        },
+        {
+          "paso": "Troquel terminado",
+          "texto": "El troquel listo para entregar, junto a la pieza que corta.",
+          "archivo": "",
+          "alt": ""
+        }
+      ]
     },
     {
       "titulo": "Troquel para etiquetas en plancha",
       "categoria": "etiquetas",
       "archivo": "assets/galeria/etiquetas-1.svg",
       "alt": "Ilustración de ejemplo: Troquel para etiquetas en plancha",
-      "placeholder": true
+      "placeholder": true,
+      "descripcion": "",
+      "proceso": [
+        {
+          "paso": "Plano del troquel",
+          "texto": "Se dibuja el plano con las líneas de corte y de hendido a la medida exacta de la pieza.",
+          "archivo": "",
+          "alt": ""
+        },
+        {
+          "paso": "Base de madera",
+          "texto": "Se cortan en la base las ranuras donde irán las cuchillas y las reglas.",
+          "archivo": "",
+          "alt": ""
+        },
+        {
+          "paso": "Cuchillas y hendidos",
+          "texto": "Se doblan las cuchillas y las reglas de hendir con la forma del plano y se encajan en la base.",
+          "archivo": "",
+          "alt": ""
+        },
+        {
+          "paso": "Gomas expulsoras",
+          "texto": "Se colocan las gomas que expulsan la pieza y el sobrante después de cada golpe.",
+          "archivo": "",
+          "alt": ""
+        },
+        {
+          "paso": "Prueba de corte",
+          "texto": "Se prueba el troquel y se ajusta hasta que corta y hiende limpio.",
+          "archivo": "",
+          "alt": ""
+        },
+        {
+          "paso": "Troquel terminado",
+          "texto": "El troquel listo para entregar, junto a la pieza que corta.",
+          "archivo": "",
+          "alt": ""
+        }
+      ]
     },
     {
       "titulo": "Etiquetas adhesivas en bobina",
       "categoria": "etiquetas",
       "archivo": "assets/galeria/etiquetas-2.svg",
       "alt": "Ilustración de ejemplo: Etiquetas adhesivas en bobina",
-      "placeholder": true
+      "placeholder": true,
+      "descripcion": "",
+      "proceso": [
+        {
+          "paso": "Plano del troquel",
+          "texto": "Se dibuja el plano con las líneas de corte y de hendido a la medida exacta de la pieza.",
+          "archivo": "",
+          "alt": ""
+        },
+        {
+          "paso": "Base de madera",
+          "texto": "Se cortan en la base las ranuras donde irán las cuchillas y las reglas.",
+          "archivo": "",
+          "alt": ""
+        },
+        {
+          "paso": "Cuchillas y hendidos",
+          "texto": "Se doblan las cuchillas y las reglas de hendir con la forma del plano y se encajan en la base.",
+          "archivo": "",
+          "alt": ""
+        },
+        {
+          "paso": "Gomas expulsoras",
+          "texto": "Se colocan las gomas que expulsan la pieza y el sobrante después de cada golpe.",
+          "archivo": "",
+          "alt": ""
+        },
+        {
+          "paso": "Prueba de corte",
+          "texto": "Se prueba el troquel y se ajusta hasta que corta y hiende limpio.",
+          "archivo": "",
+          "alt": ""
+        },
+        {
+          "paso": "Troquel terminado",
+          "texto": "El troquel listo para entregar, junto a la pieza que corta.",
+          "archivo": "",
+          "alt": ""
+        }
+      ]
     },
     {
       "titulo": "Contorno para blíster termoconformado",
       "categoria": "termoconformados",
       "archivo": "assets/galeria/termoconformados-1.svg",
       "alt": "Ilustración de ejemplo: Contorno para blíster termoconformado",
-      "placeholder": true
+      "placeholder": true,
+      "descripcion": "",
+      "proceso": [
+        {
+          "paso": "Plano del troquel",
+          "texto": "Se dibuja el plano con las líneas de corte y de hendido a la medida exacta de la pieza.",
+          "archivo": "",
+          "alt": ""
+        },
+        {
+          "paso": "Base de madera",
+          "texto": "Se cortan en la base las ranuras donde irán las cuchillas y las reglas.",
+          "archivo": "",
+          "alt": ""
+        },
+        {
+          "paso": "Cuchillas y hendidos",
+          "texto": "Se doblan las cuchillas y las reglas de hendir con la forma del plano y se encajan en la base.",
+          "archivo": "",
+          "alt": ""
+        },
+        {
+          "paso": "Gomas expulsoras",
+          "texto": "Se colocan las gomas que expulsan la pieza y el sobrante después de cada golpe.",
+          "archivo": "",
+          "alt": ""
+        },
+        {
+          "paso": "Prueba de corte",
+          "texto": "Se prueba el troquel y se ajusta hasta que corta y hiende limpio.",
+          "archivo": "",
+          "alt": ""
+        },
+        {
+          "paso": "Troquel terminado",
+          "texto": "El troquel listo para entregar, junto a la pieza que corta.",
+          "archivo": "",
+          "alt": ""
+        }
+      ]
     },
     {
       "titulo": "Estuche termoconformado tipo concha",
       "categoria": "termoconformados",
       "archivo": "assets/galeria/termoconformados-2.svg",
       "alt": "Ilustración de ejemplo: Estuche termoconformado tipo concha",
-      "placeholder": true
+      "placeholder": true,
+      "descripcion": "",
+      "proceso": [
+        {
+          "paso": "Plano del troquel",
+          "texto": "Se dibuja el plano con las líneas de corte y de hendido a la medida exacta de la pieza.",
+          "archivo": "",
+          "alt": ""
+        },
+        {
+          "paso": "Base de madera",
+          "texto": "Se cortan en la base las ranuras donde irán las cuchillas y las reglas.",
+          "archivo": "",
+          "alt": ""
+        },
+        {
+          "paso": "Cuchillas y hendidos",
+          "texto": "Se doblan las cuchillas y las reglas de hendir con la forma del plano y se encajan en la base.",
+          "archivo": "",
+          "alt": ""
+        },
+        {
+          "paso": "Gomas expulsoras",
+          "texto": "Se colocan las gomas que expulsan la pieza y el sobrante después de cada golpe.",
+          "archivo": "",
+          "alt": ""
+        },
+        {
+          "paso": "Prueba de corte",
+          "texto": "Se prueba el troquel y se ajusta hasta que corta y hiende limpio.",
+          "archivo": "",
+          "alt": ""
+        },
+        {
+          "paso": "Troquel terminado",
+          "texto": "El troquel listo para entregar, junto a la pieza que corta.",
+          "archivo": "",
+          "alt": ""
+        }
+      ]
     },
     {
       "titulo": "Muestra cortada con plotter y marcas de registro",
       "categoria": "muestras",
       "archivo": "assets/galeria/muestras-1.svg",
       "alt": "Ilustración de ejemplo: Muestra cortada con plotter y marcas de registro",
-      "placeholder": true
+      "placeholder": true,
+      "descripcion": "",
+      "proceso": [
+        {
+          "paso": "Diseño de la muestra",
+          "texto": "Se prepara el archivo con las líneas de corte y de hendido de la muestra.",
+          "archivo": "",
+          "alt": ""
+        },
+        {
+          "paso": "Corte en plotter",
+          "texto": "El plotter corta la muestra directamente en el material, sin necesidad de troquel.",
+          "archivo": "",
+          "alt": ""
+        },
+        {
+          "paso": "Muestra terminada",
+          "texto": "La muestra montada, lista para revisarla antes de fabricar el troquel o la serie.",
+          "archivo": "",
+          "alt": ""
+        }
+      ]
     },
     {
       "titulo": "Prototipo de caja en cartón",
       "categoria": "muestras",
       "archivo": "assets/galeria/muestras-2.svg",
       "alt": "Ilustración de ejemplo: Prototipo de caja en cartón",
-      "placeholder": true
+      "placeholder": true,
+      "descripcion": "",
+      "proceso": [
+        {
+          "paso": "Diseño de la muestra",
+          "texto": "Se prepara el archivo con las líneas de corte y de hendido de la muestra.",
+          "archivo": "",
+          "alt": ""
+        },
+        {
+          "paso": "Corte en plotter",
+          "texto": "El plotter corta la muestra directamente en el material, sin necesidad de troquel.",
+          "archivo": "",
+          "alt": ""
+        },
+        {
+          "paso": "Muestra terminada",
+          "texto": "La muestra montada, lista para revisarla antes de fabricar el troquel o la serie.",
+          "archivo": "",
+          "alt": ""
+        }
+      ]
     }
   ]
 }
