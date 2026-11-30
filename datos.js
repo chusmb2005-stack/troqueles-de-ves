@@ -41,6 +41,6 @@ window.DATOS = {
   urlWeb: "https://chusmb2005-stack.github.io/troqueles-de-ves/",
 
   // Datos registrales para el Aviso legal
-  registroMercantil: "[COMPLETAR: datos de inscripción en el Registro Mercantil de Alicante]",
+  registroMercantil: "Sociedad inscrita en el Registro Mercantil de Alicante [COMPLETAR: tomo, folio y hoja]",
   fechaActualizacionLegal: "30 de noviembre de 2026"
 };
