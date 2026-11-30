@@ -108,17 +108,33 @@ section{padding:clamp(3.5rem,7vw,6rem) 0}
 .hero .eyebrow{color:var(--teal)}
 .hero .cta-row{margin-top:1.8rem}
 .hero .note{margin-top:1.2rem;font-size:.94rem;color:#a9bac9}
-.die{width:100%;max-width:520px;margin-inline:auto;filter:drop-shadow(0 20px 30px rgba(0,0,0,.35))}
-.die .cutline{stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 9s ease-in-out infinite}
-.die .crease{opacity:0;animation:fadeCrease 9s ease-in-out infinite}
-.die .platen{animation:press 9s cubic-bezier(.5,0,.3,1) infinite}
-.die .piece{animation:piece 9s ease-in-out infinite;transform-origin:220px 160px}
-@keyframes draw{0%,8%{stroke-dashoffset:1000}38%,86%{stroke-dashoffset:0}96%,100%{stroke-dashoffset:-1000}}
-@keyframes fadeCrease{0%,40%{opacity:0}52%,84%{opacity:1}94%,100%{opacity:0}}
-@keyframes press{0%,6%{transform:translateY(-62px)}22%{transform:translateY(14px)}30%{transform:translateY(14px)}46%,100%{transform:translateY(-62px)}}
-@keyframes piece{0%,36%{transform:translateY(0) scale(1)}42%{transform:translateY(-3px) scale(1.012)}50%,86%{transform:translateY(-6px) scale(1.012)}96%,100%{transform:translateY(0) scale(1)}}
+.die{width:100%;max-width:540px;margin-inline:auto;filter:drop-shadow(0 20px 30px rgba(0,0,0,.35));overflow:visible}
+.die *{transform-box:fill-box}
+.die .head{animation:headY 10s infinite;transform-box:view-box}
+.die .rubber{transform-origin:50% 0;animation:rub 10s infinite}
+.die .press{transform-origin:50% 100%;animation:squash 10s infinite}
+.die .sheet{animation:sheetMove 10s infinite;transform-box:view-box}
+.die .wA{animation:sepA 10s infinite}.die .wC{animation:sepC 10s infinite}
+.die .crease-mark{animation:markOn 10s infinite}
+.die .flash{animation:flash 10s infinite}
+.die .blank{animation:blankIn 10s infinite}
+.die .cutline{stroke-dasharray:1000;animation:cut 10s infinite}
+.die .crease{animation:markOn2 10s infinite}
+@keyframes headY{0%,8%{transform:translateY(0);animation-timing-function:cubic-bezier(.5,0,.9,.6)}30%{transform:translateY(98px);animation-timing-function:linear}34%{transform:translateY(122px)}44%{transform:translateY(122px);animation-timing-function:linear}47%{transform:translateY(98px);animation-timing-function:cubic-bezier(.3,.2,.4,1)}62%,100%{transform:translateY(0)}}
+@keyframes rub{0%,30%{transform:scaleY(1);animation-timing-function:linear}34%,44%{transform:scaleY(.72);animation-timing-function:linear}47%,100%{transform:scaleY(1)}}
+@keyframes squash{0%,32%{transform:scaleY(1)}35%,44%{transform:scaleY(.965)}48%,100%{transform:scaleY(1)}}
+@keyframes sepA{0%,44%{transform:translateX(0)}52%,86%{transform:translateX(-7px)}88%,100%{transform:translateX(0)}}
+@keyframes sepC{0%,44%{transform:translateX(0)}52%,86%{transform:translateX(7px)}88%,100%{transform:translateX(0)}}
+@keyframes sheetMove{0%,68%{transform:translateX(0);opacity:1}82%{transform:translateX(150px);opacity:1}87%{transform:translateX(200px);opacity:0}87.1%{transform:translateX(-190px);opacity:0}96%,100%{transform:translateX(0);opacity:1}}
+@keyframes markOn{0%,33%{opacity:0}36%,86%{opacity:1}87%,100%{opacity:0}}
+@keyframes flash{0%,31%{opacity:0}33%{opacity:1}38%,100%{opacity:0}}
+@keyframes blankIn{0%,46%{opacity:0}54%,88%{opacity:1}94%,100%{opacity:0}}
+@keyframes cut{0%,46%{stroke-dashoffset:1000}60%,88%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}
+@keyframes markOn2{0%,56%{opacity:0}64%,100%{opacity:1}}
+.die-cap{margin:.6rem 0 0;text-align:center;font-size:.82rem;color:#8ea3b6}
 @media (prefers-reduced-motion:reduce){
-  .die .cutline{animation:none;stroke-dashoffset:0}.die .crease{animation:none;opacity:1}.die .platen,.die .piece{animation:none}.die .platen{transform:translateY(-62px)}
+  .die *{animation:none!important}
+  .die .head{transform:translateY(62px)}.die .blank{opacity:1}.die .crease-mark{opacity:1}.die .cutline{stroke-dashoffset:0}.die .flash{opacity:0}
   html{scroll-behavior:auto}.btn:hover{transform:none}
 }
 @media (max-width:880px){.hero-grid{grid-template-columns:1fr}.die{max-width:380px;order:-1}}
