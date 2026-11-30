@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es" data-theme="light">
 <head>
 <meta charset="utf-8">
@@ -25,7 +25,7 @@
 if(t!=="dark"&&t!=="light"){t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}
 document.documentElement.setAttribute("data-theme",t)})();
 </script>
-<link rel="stylesheet" href="assets/css/estilos.css">
+<link rel="stylesheet" href="assets/css/estilos.css?v=4">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -51,7 +51,9 @@ document.documentElement.setAttribute("data-theme",t)})();
 <symbol id="i-bolt" viewBox="0 0 32 32"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M18 3 6 18h8l-2 11 12-15h-8Z"/></symbol>
 <symbol id="i-medal" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="16" cy="19" r="8"/><path d="m11 12-3-9h6l2 5M21 12l3-9h-6l-2 5"/><path d="m16 15 1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4Z"/></g></symbol>
 <symbol id="i-gear" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="16" cy="16" r="4.5"/><path d="M14 3h4l.7 3.2 2.3 1 2.8-1.8 2.8 2.8-1.8 2.8 1 2.3L29 14v4l-3.2.7-1 2.3 1.8 2.8-2.8 2.8-2.8-1.8-2.3 1L18 29h-4l-.7-3.2-2.3-1-2.8 1.8-2.8-2.8 1.8-2.8-1-2.3L3 18v-4l3.2-.7 1-2.3-1.8-2.8 2.8-2.8 2.8 1.8 2.3-1Z"/></g></symbol>
-<symbol id="i-near" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M16 29s9-7.6 9-14.5a9 9 0 0 0-18 0C7 21.400 16 29 16 29Z"/><path d="m12 15 3 3 5-6" stroke-linecap="round"/></g></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></symbol>
+<symbol id="i-near" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M16 29s9-7.6 9-14.5a9 9 0 0 0-18 0C7 21.4 16 29 16 29Z"/><path d="m12 15 3 3 5-6" stroke-linecap="round"/></g></symbol>
 </defs>
 </svg>
 
@@ -83,7 +85,7 @@ document.documentElement.setAttribute("data-theme",t)})();
 <main id="contenido">
 
 <!-- INICIO -->
-<section class="hero on-dark" id="inicio" aria-labelledby="h-hero" style="padding-block:clamp(3rem,7vw,5.5rem)">
+<section class="hero on-dark" id="inicio" aria-labelledby="h-hero">
   <div class="wrap hero-grid">
     <div>
       <p class="eyebrow">Ibi · Alicante</p>
@@ -95,47 +97,113 @@ document.documentElement.setAttribute("data-theme",t)})();
         <a class="btn btn-call" data-link="fijo" href="tel:+34965553036"><svg aria-hidden="true"><use href="#i-phone"/></svg>Llamar</a>
         <a class="btn btn-mail" data-link="mail" href="mailto:troquelesdeves@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>Escribir un correo</a>
       </div>
-      <p class="note">¿Prefieres detallar el trabajo? <a href="#presupuesto" style="color:var(--teal)">Pide presupuesto</a> con el formulario.</p>
+      <p class="note">¿Prefieres detallar el trabajo? <a href="#presupuesto">Pide presupuesto</a> con el formulario.</p>
     </div>
 
-    <!-- Animación: corte transversal de una troqueladora plana (ilustrativa) -->
-    <svg class="die" viewBox="0 -20 520 480" role="img" aria-label="Animación: una troqueladora plana baja su cabezal, las cuchillas cortan y hienden el cartón ondulado y aparece la pieza troquelada">
-<!-- columnas y bancada -->
-<rect x="26" y="6" width="28" height="296" fill="#2b3b4b"/><rect x="466" y="6" width="28" height="296" fill="#2b3b4b"/>
-<rect x="50" y="6" width="4" height="296" fill="#4a6178"/><rect x="466" y="6" width="4" height="296" fill="#4a6178"/>
-<rect x="16" y="286" width="488" height="26" rx="3" fill="#34495c"/><rect x="16" y="286" width="488" height="4" fill="#4d667e"/>
-<rect x="70" y="262" width="380" height="24" fill="#7d97b1"/><rect x="70" y="262" width="380" height="2.5" fill="#a9bfd3"/>
-<rect x="226" y="262" width="8" height="6" fill="#1b2733"/><rect x="286" y="262" width="8" height="6" fill="#1b2733"/>
-<!-- hoja de cartón ondulado -->
-<defs><clipPath id="sheetClip"><rect x="54" y="230" width="412" height="40"/></clipPath></defs>
-<g clip-path="url(#sheetClip)"><g class="sheet">
- <g class="press">
-  <g class="wA"><rect x="80" y="244" width="90" height="18" fill="#c9a672"/><path d="M80 253q2.5 -6 5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0" fill="none" stroke="#a37d47" stroke-width="2"/><rect x="80" y="244" width="90" height="3.2" fill="#dcc08f"/><rect x="80" y="258.8" width="90" height="3.2" fill="#b58f58"/><rect x="80" y="244" width="90" height="18" fill="none" stroke="#8d6a3a" stroke-width=".8" opacity=".6"/></g>
-  <g class="wB"><rect x="170" y="244" width="180" height="18" fill="#c9a672"/><path d="M170 253q2.5 -6 5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0" fill="none" stroke="#a37d47" stroke-width="2"/><rect x="170" y="244" width="180" height="3.2" fill="#dcc08f"/><rect x="170" y="258.8" width="180" height="3.2" fill="#b58f58"/><rect x="170" y="244" width="180" height="18" fill="none" stroke="#8d6a3a" stroke-width=".8" opacity=".6"/></g>
-  <g class="wC"><rect x="350" y="244" width="90" height="18" fill="#c9a672"/><path d="M350 253q2.5 -6 5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0" fill="none" stroke="#a37d47" stroke-width="2"/><rect x="350" y="244" width="90" height="3.2" fill="#dcc08f"/><rect x="350" y="258.8" width="90" height="3.2" fill="#b58f58"/><rect x="350" y="244" width="90" height="18" fill="none" stroke="#8d6a3a" stroke-width=".8" opacity=".6"/></g>
-  <g class="crease-mark"><rect x="226" y="243" width="8" height="2.6" rx="1.3" fill="#6b4c25"/><rect x="286" y="243" width="8" height="2.6" rx="1.3" fill="#6b4c25"/></g>
- </g>
-</g></g>
-<!-- destellos del corte -->
-<g class="flash" stroke="#38AC93" stroke-width="2.4" stroke-linecap="round"><path d="M170 240v-14M350 240v-14M163 244l-8 -7M177 244l8 -7M343 244l-8 -7M357 244l8 -7"/></g>
-<!-- cabezal móvil: plato superior + base de madera + cuchillas + gomas -->
-<g class="head">
- <rect x="204" y="-18" width="16" height="30" fill="#9fb6cb"/><rect x="300" y="-18" width="16" height="30" fill="#9fb6cb"/><rect x="204" y="-18" width="4" height="30" fill="#c9d8e6"/><rect x="300" y="-18" width="4" height="30" fill="#c9d8e6"/>
- <rect x="70" y="8" width="380" height="34" rx="2" fill="#51708d"/><rect x="70" y="8" width="380" height="4" fill="#7b9bb8"/><rect x="70" y="38" width="380" height="4" fill="#38AC93"/>
- <circle cx="92" cy="25" r="4" fill="#2e4054"/><circle cx="92" cy="25" r="1.6" fill="#7f9bb6"/><circle cx="150" cy="25" r="4" fill="#2e4054"/><circle cx="150" cy="25" r="1.6" fill="#7f9bb6"/><circle cx="210" cy="25" r="4" fill="#2e4054"/><circle cx="210" cy="25" r="1.6" fill="#7f9bb6"/><circle cx="310" cy="25" r="4" fill="#2e4054"/><circle cx="310" cy="25" r="1.6" fill="#7f9bb6"/><circle cx="370" cy="25" r="4" fill="#2e4054"/><circle cx="370" cy="25" r="1.6" fill="#7f9bb6"/><circle cx="430" cy="25" r="4" fill="#2e4054"/><circle cx="430" cy="25" r="1.6" fill="#7f9bb6"/>
- <rect x="100" y="42" width="320" height="20" fill="#a77c4d"/><path d="M104 46h312" stroke="#8a643a" stroke-width=".7" opacity=".45"/><path d="M104 51h312" stroke="#8a643a" stroke-width=".7" opacity=".45"/><path d="M104 56h312" stroke="#8a643a" stroke-width=".7" opacity=".45"/><path d="M104 61h312" stroke="#8a643a" stroke-width=".7" opacity=".45"/><rect x="100" y="58" width="320" height="4" fill="#8a643a"/>
- <rect class="rubber" x="164.3" y="62" width="4.5" height="84" fill="#d2652b" stroke="#8f3d17" stroke-width=".6"/><rect class="rubber" x="171.2" y="62" width="4.5" height="84" fill="#d2652b" stroke="#8f3d17" stroke-width=".6"/><rect class="rubber" x="344.3" y="62" width="4.5" height="84" fill="#d2652b" stroke="#8f3d17" stroke-width=".6"/><rect class="rubber" x="351.2" y="62" width="4.5" height="84" fill="#d2652b" stroke="#8f3d17" stroke-width=".6"/>
- <rect x="224.8" y="62" width="4" height="60" fill="#d2652b" stroke="#8f3d17" stroke-width=".6"/><rect x="232.2" y="62" width="4" height="60" fill="#d2652b" stroke="#8f3d17" stroke-width=".6"/><rect x="284.8" y="62" width="4" height="60" fill="#d2652b" stroke="#8f3d17" stroke-width=".6"/><rect x="292.2" y="62" width="4" height="60" fill="#d2652b" stroke="#8f3d17" stroke-width=".6"/>
- <rect x="168.8" y="62" width="2.4" height="73" fill="#e9f1f8"/><polygon points="168.8,135 171.2,135 170,140" fill="#ffffff"/><rect x="348.8" y="62" width="2.4" height="73" fill="#e9f1f8"/><polygon points="348.8,135 351.2,135 350,140" fill="#ffffff"/><rect x="228.8" y="62" width="2.4" height="68" fill="#e9f1f8"/><rect x="228.8" y="124" width="2.4" height="6" rx="1.2" fill="#e9f1f8"/><rect x="288.8" y="62" width="2.4" height="68" fill="#e9f1f8"/><rect x="288.8" y="124" width="2.4" height="6" rx="1.2" fill="#e9f1f8"/>
-</g>
-<rect x="26" y="-20" width="468" height="20" fill="#2b3b4b"/><rect x="26" y="-2" width="468" height="3" fill="#4a6178"/><rect x="190" y="-20" width="44" height="20" fill="#3c5166"/><rect x="286" y="-20" width="44" height="20" fill="#3c5166"/>
-<!-- pieza troquelada (vista superior) -->
-<g class="blank" transform="translate(167.6 310.8) scale(.42)">
- <path d="M160 60H280V120H360V200H280V260H160V200H80V120H160Z" fill="#c9a672"/>
- <path class="cutline" pathLength="1000" d="M160 60H280V120H360V200H280V260H160V200H80V120H160Z" fill="none" stroke="#38AC93" stroke-width="5" stroke-linejoin="round"/>
- <path class="crease" d="M160 120H280M160 200H280M160 120V200M280 120V200" fill="none" stroke="#6b4c25" stroke-width="3.2" stroke-dasharray="9 7"/>
-</g>
-</svg>
+    <!-- Animación: troqueladora plana (sección A–A) + pieza resultante en vista superior.
+         Las cuchillas (x=185 y x=335) y los hendidos (x=230 y x=290) caen justo sobre
+         las líneas de corte y de pliegue de la pieza de abajo. -->
+    <figure class="die-fig" id="die-fig">
+      <svg class="die" viewBox="0 -20 520 520" role="img" aria-labelledby="die-t">
+        <title id="die-t">Animación: la troqueladora baja el troquel, las cuchillas cortan y las reglas hienden el cartón ondulado, se expulsa el sobrante y la pieza resultante se pliega como una caja</title>
+        <defs>
+          <clipPath id="die-clip"><rect x="54" y="226" width="412" height="44"/></clipPath>
+          <radialGradient id="die-shadow"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+          <pattern id="die-flute" patternUnits="userSpaceOnUse" x="0" y="244" width="10" height="18"><path d="M0 9q2.5-6 5 0t5 0" fill="none" stroke="#a37d47" stroke-width="2"/></pattern>
+        </defs>
+
+        <ellipse cx="260" cy="318" rx="270" ry="14" fill="url(#die-shadow)"/>
+
+        <g class="frame">
+          <!-- columnas y bancada -->
+          <rect x="26" y="6" width="28" height="296" fill="#2b3b4b"/><rect x="466" y="6" width="28" height="296" fill="#2b3b4b"/>
+          <rect x="50" y="6" width="4" height="296" fill="#4a6178"/><rect x="466" y="6" width="4" height="296" fill="#4a6178"/>
+          <rect x="16" y="286" width="488" height="26" rx="3" fill="#34495c"/><rect x="16" y="286" width="488" height="4" fill="#4d667e"/>
+          <rect x="70" y="262" width="380" height="24" fill="#7d97b1"/><rect x="70" y="262" width="380" height="2.5" fill="#a9bfd3"/>
+          <!-- contrahendidos (canales de la bancada bajo las reglas de hendir) -->
+          <rect x="226" y="262" width="8" height="6" fill="#1b2733"/><rect x="286" y="262" width="8" height="6" fill="#1b2733"/>
+
+          <!-- hoja de cartón ondulado: sobrante izquierdo, pieza, sobrante derecho -->
+          <g clip-path="url(#die-clip)">
+            <g class="sheet">
+              <g class="press">
+                <g class="waste waste-l">
+                  <rect x="80" y="244" width="106" height="18" fill="#c9a672"/><rect x="80" y="244" width="106" height="18" fill="url(#die-flute)"/>
+                  <rect x="80" y="244" width="105" height="3.2" fill="#dcc08f"/><rect x="80" y="258.8" width="105" height="3.2" fill="#b58f58"/>
+                </g>
+                <g class="piece">
+                  <rect x="185" y="244" width="151" height="18" fill="#c9a672"/><rect x="185" y="244" width="151" height="18" fill="url(#die-flute)"/>
+                  <rect x="185" y="244" width="150" height="3.2" fill="#dcc08f"/><rect x="185" y="258.8" width="150" height="3.2" fill="#b58f58"/>
+                  <g class="crease-mark" fill="#6b4c25"><rect x="226" y="243" width="8" height="2.6" rx="1.3"/><rect x="286" y="243" width="8" height="2.6" rx="1.3"/></g>
+                </g>
+                <g class="waste waste-r">
+                  <rect x="335" y="244" width="105" height="18" fill="#c9a672"/><rect x="335" y="244" width="105" height="18" fill="url(#die-flute)"/>
+                  <rect x="335" y="244" width="105" height="3.2" fill="#dcc08f"/><rect x="335" y="258.8" width="105" height="3.2" fill="#b58f58"/>
+                </g>
+                <g class="cuts" stroke="#5b4020" stroke-width="1"><path d="M185 244v18M335 244v18"/></g>
+              </g>
+            </g>
+          </g>
+
+
+          <!-- cabezal móvil: vástagos, platina, base de madera, gomas y cuchillas -->
+          <g class="head">
+            <rect x="204" y="-18" width="16" height="30" fill="#9fb6cb"/><rect x="300" y="-18" width="16" height="30" fill="#9fb6cb"/>
+            <rect x="204" y="-18" width="4" height="30" fill="#c9d8e6"/><rect x="300" y="-18" width="4" height="30" fill="#c9d8e6"/>
+            <rect x="70" y="8" width="380" height="34" rx="2" fill="#51708d"/><rect x="70" y="8" width="380" height="4" fill="#7b9bb8"/><rect x="70" y="38" width="380" height="4" fill="#38AC93"/>
+            <g fill="#2e4054"><circle cx="92" cy="25" r="4"/><circle cx="150" cy="25" r="4"/><circle cx="210" cy="25" r="4"/><circle cx="310" cy="25" r="4"/><circle cx="370" cy="25" r="4"/><circle cx="430" cy="25" r="4"/></g>
+            <g fill="#7f9bb6"><circle cx="92" cy="25" r="1.6"/><circle cx="150" cy="25" r="1.6"/><circle cx="210" cy="25" r="1.6"/><circle cx="310" cy="25" r="1.6"/><circle cx="370" cy="25" r="1.6"/><circle cx="430" cy="25" r="1.6"/></g>
+            <rect x="100" y="42" width="320" height="20" fill="#a77c4d"/>
+            <path d="M104 46h312M104 51h312M104 56h312" stroke="#8a643a" stroke-width=".7" opacity=".45"/>
+            <rect x="100" y="58" width="320" height="4" fill="#8a643a"/>
+            <!-- gomas expulsoras a los lados de cada cuchilla -->
+            <g fill="#d2652b" stroke="#8f3d17" stroke-width=".6">
+              <rect class="rubber" x="173" y="62" width="10" height="84" rx="1"/><rect class="rubber" x="187" y="62" width="10" height="84" rx="1"/>
+              <rect class="rubber" x="323" y="62" width="10" height="84" rx="1"/><rect class="rubber" x="337" y="62" width="10" height="84" rx="1"/>
+            </g>
+            <!-- cuchillas de corte (punta afilada) y reglas de hendir (punta redonda) -->
+            <g fill="#e9f1f8">
+              <rect x="183.8" y="62" width="2.4" height="73"/><path d="M183.8 135h2.4l-1.2 5z" fill="#fff"/>
+              <rect x="333.8" y="62" width="2.4" height="73"/><path d="M333.8 135h2.4l-1.2 5z" fill="#fff"/>
+              <rect x="228.8" y="62" width="2.4" height="68" rx="1.2"/>
+              <rect x="288.8" y="62" width="2.4" height="68" rx="1.2"/>
+            </g>
+          </g>
+          <!-- chispas del corte: por fuera de las gomas y dibujadas encima del cabezal para que se vean -->
+          <g class="flash" stroke="#38AC93" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M170 242l-9-8M200 242l9-8M168 236h-9M202 236h9M320 242l-9-8M350 242l9-8M318 236h-9M352 236h9"/></g>
+          <!-- travesaño superior -->
+          <rect x="26" y="-20" width="468" height="20" fill="#2b3b4b"/><rect x="26" y="-2" width="468" height="3" fill="#4a6178"/>
+          <rect x="190" y="-20" width="44" height="20" fill="#3c5166"/><rect x="286" y="-20" width="44" height="20" fill="#3c5166"/>
+        </g>
+
+        <!-- líneas de proyección (de la cuchilla a la pieza) y línea de sección A–A -->
+        <g class="proj">
+          <path d="M185 318V385M335 318V385M230 318V340M290 318V340" stroke="#38AC93" stroke-width="1" stroke-dasharray="3 4" opacity=".6"/>
+          <path d="M166 415H354" stroke="#8ea3b6" stroke-width="1" stroke-dasharray="10 3 2 3"/>
+          <g font-family="Bahnschrift,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#8ea3b6"><text x="151" y="419">A</text><text x="360" y="419">A</text></g>
+        </g>
+
+        <!-- plano del troquel (siempre visible, tenue) -->
+        <path class="ghost" d="M230 340H290V385H335V445H290V490H230V445H185V385H230Z" fill="none" stroke="#8ea3b6" stroke-width="1.2" stroke-dasharray="4 4" opacity=".45"/>
+
+        <!-- pieza troquelada en vista superior: fondo + 4 solapas que se pliegan -->
+        <g class="blank">
+          <g class="bfill">
+            <g class="flap flap-t"><rect x="230" y="340" width="60" height="45" fill="#c9a672" stroke="#8d6a3a" stroke-width=".8"/><rect class="shade" x="230" y="340" width="60" height="45"/></g>
+            <g class="flap flap-b"><rect x="230" y="445" width="60" height="45" fill="#c9a672" stroke="#8d6a3a" stroke-width=".8"/><rect class="shade" x="230" y="445" width="60" height="45"/></g>
+            <g class="flap flap-l"><rect x="185" y="385" width="45" height="60" fill="#c9a672" stroke="#8d6a3a" stroke-width=".8"/><rect class="shade" x="185" y="385" width="45" height="60"/></g>
+            <g class="flap flap-r"><rect x="290" y="385" width="45" height="60" fill="#c9a672" stroke="#8d6a3a" stroke-width=".8"/><rect class="shade" x="290" y="385" width="45" height="60"/></g>
+            <rect x="230" y="385" width="60" height="60" fill="#d4b27e"/>
+          </g>
+          <path class="cutline" pathLength="1000" d="M230 340H290V385H335V445H290V490H230V445H185V385H230Z" fill="none" stroke="#38AC93" stroke-width="2.6" stroke-linejoin="round"/>
+          <path class="crease" d="M230 385H290M230 445H290M230 385V445M290 385V445" fill="none" stroke="#6b4c25" stroke-width="1.6" stroke-dasharray="5 4"/>
+        </g>
+      </svg>
+      <figcaption>
+        <span>Corte <b class="k-cut" aria-hidden="true">(—)</b> y hendido <b class="k-crease" aria-hidden="true">(- -)</b> de una caja con troquel plano. Ilustración.</span>
+        <button class="die-toggle" id="die-toggle" type="button" aria-pressed="false" aria-label="Pausar la animación"><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg></button>
+      </figcaption>
+    </figure>
   </div>
 </section>
 
@@ -143,10 +211,10 @@ document.documentElement.setAttribute("data-theme",t)})();
 <div class="strip" aria-label="Puntos fuertes">
   <div class="wrap">
     <ul>
-      <li><svg aria-hidden="true"><use href="#i-bolt"/></svg><div><h3>Plazos rápidos</h3><p>Respuesta ágil en troqueles y muestras. <span>[COMPLETAR: plazo habitual de entrega]</span></p></div></li>
-      <li><svg aria-hidden="true"><use href="#i-medal"/></svg><div><h3>Experiencia</h3><p>Más de <span data-anios>9</span> años de actividad como sociedad (desde <span data-d="fundacion">2017</span>).</p></div></li>
-      <li><svg aria-hidden="true"><use href="#i-gear"/></svg><div><h3>Maquinaria propia</h3><p>Taller propio y plotter de corte para muestras y prototipos.</p></div></li>
-      <li><svg aria-hidden="true"><use href="#i-near"/></svg><div><h3>Proximidad</h3><p>Proveedor local en Ibi: trato directo con quien fabrica tu troquel.</p></div></li>
+      <li><svg aria-hidden="true"><use href="#i-bolt"/></svg><div><h2>Plazos rápidos</h2><p>Respuesta ágil en troqueles y muestras. <span>[COMPLETAR: plazo habitual de entrega]</span></p></div></li>
+      <li><svg aria-hidden="true"><use href="#i-medal"/></svg><div><h2>Experiencia</h2><p>Más de <span data-anios>9</span> años de actividad como sociedad (desde <span data-d="fundacion">2017</span>).</p></div></li>
+      <li><svg aria-hidden="true"><use href="#i-gear"/></svg><div><h2>Maquinaria propia</h2><p>Taller propio y plotter de corte para muestras y prototipos.</p></div></li>
+      <li><svg aria-hidden="true"><use href="#i-near"/></svg><div><h2>Proximidad</h2><p>Proveedor local en Ibi: trato directo con quien fabrica tu troquel.</p></div></li>
     </ul>
   </div>
 </div>
@@ -219,7 +287,7 @@ document.documentElement.setAttribute("data-theme",t)})();
           <li>Artes gráficas</li>
           <li>Prototipos</li>
         </ul>
-        <p style="margin:0;color:var(--muted)">Materiales concretos, grosores y formatos máximos: <span>[COMPLETAR/REVISAR: tipos de cartón y gramajes, plásticos termoconformados, formato máximo de troquel]</span></p>
+        <p class="panel-note">Materiales concretos, grosores y formatos máximos: <span>[COMPLETAR/REVISAR: tipos de cartón y gramajes, plásticos termoconformados, formato máximo de troquel]</span></p>
       </div>
       <div class="panel">
         <h3>Plotter de corte para muestras</h3>
@@ -228,7 +296,7 @@ document.documentElement.setAttribute("data-theme",t)})();
           <li>Materiales adhesivos</li>
           <li>Vinilos</li>
         </ul>
-        <p style="margin:0;color:var(--muted)">Para prototipos y pequeñas series. Área máxima de corte y grosor admitido: <span>[COMPLETAR/REVISAR: medidas máximas del plotter y materiales admitidos]</span></p>
+        <p class="panel-note">Para prototipos y pequeñas series. Área máxima de corte y grosor admitido: <span>[COMPLETAR/REVISAR: medidas máximas del plotter y materiales admitidos]</span></p>
       </div>
     </div>
     <p class="mat-note">Máquinas y capacidades: <span data-d="maquinas">[COMPLETAR: número de máquinas / capacidades concretas]</span></p>
@@ -244,7 +312,7 @@ document.documentElement.setAttribute("data-theme",t)})();
       <p class="lead">Filtra por tipo de trabajo. De momento mostramos ilustraciones de ejemplo; las fotos reales se añadirán próximamente.</p>
     </div>
     <div class="filters" id="filtros" role="group" aria-label="Filtrar por categoría"></div>
-    <p class="sr-only" id="gal-estado" role="status" aria-live="polite" style="position:absolute;left:-9999px"></p>
+    <p class="sr-only" id="gal-estado" role="status" aria-live="polite"></p>
     <ul class="gal" id="galeria-lista"></ul>
     <p class="gal-note">Imágenes de ejemplo. <span>[COMPLETAR: fotos reales de troqueles y trabajos]</span></p>
   </div>
@@ -290,7 +358,7 @@ document.documentElement.setAttribute("data-theme",t)})();
         <a class="ccard" data-link="mail" href="mailto:troquelesdeves@gmail.com"><span class="ci"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><span><small>Correo</small><strong data-d="email">troquelesdeves@gmail.com</strong></span></a>
         <div class="ccard"><span class="ci"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><span><small>Dirección</small><strong data-d="direccionCompleta">Pol. Ind. L'Alfaç, C/ Cádiz, 66, 03440 Ibi (Alicante)</strong></span></div>
         <div class="ccard"><span class="ci"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><span><small>Horario</small><strong data-d="horario">[COMPLETAR: horario de atención]</strong></span></div>
-        <div class="ccard" style="box-shadow:none"><span><small>Redes sociales</small><strong data-redes>[COMPLETAR: redes sociales]</strong></span></div>
+        <div class="ccard ccard-flat"><span><small>Redes sociales</small><strong data-redes>[COMPLETAR: redes sociales]</strong></span></div>
       </div>
 
       <form class="form" id="form-presupuesto" novalidate aria-labelledby="h-form">
@@ -326,13 +394,13 @@ document.documentElement.setAttribute("data-theme",t)})();
           <button class="btn btn-wa" type="button" id="enviar-wa"><svg aria-hidden="true"><use href="#i-wa"/></svg>Enviar por WhatsApp</button>
           <button class="btn btn-mail" type="button" id="enviar-mail"><svg aria-hidden="true"><use href="#i-mail"/></svg>Enviar por correo</button>
         </div>
-        <p class="hint" style="margin:1rem 0 0">Este formulario no envía nada por sí mismo ni guarda tus datos: solo prepara el mensaje en tu WhatsApp o correo. Para enviar planos o archivos, adjúntalos allí. Más información en la <a href="legal/privacidad.html">política de privacidad</a>.</p>
+        <p class="hint">Este formulario no envía nada por sí mismo ni guarda tus datos: solo prepara el mensaje en tu WhatsApp o correo. Para enviar planos o archivos, adjúntalos allí. Más información en la <a href="legal/privacidad.html">política de privacidad</a>.</p>
       </form>
     </div>
 
     <div class="mapbox">
       <iframe id="mapa" title="Mapa de la ubicación de Troqueles deVes en OpenStreetMap" loading="lazy" referrerpolicy="no-referrer" width="600" height="380"></iframe>
-      <noscript><p style="padding:1.2rem">Mapa no disponible sin JavaScript. Dirección: Pol. Ind. L'Alfaç, C/ Cádiz, 66, 03440 Ibi (Alicante).</p></noscript>
+      <noscript><p class="noscript-map">Mapa no disponible sin JavaScript. Dirección: Pol. Ind. L'Alfaç, C/ Cádiz, 66, 03440 Ibi (Alicante).</p></noscript>
       <div class="map-links"><a data-link="osm" href="https://www.openstreetmap.org/" rel="noopener">Abrir en OpenStreetMap</a><a data-link="gmaps" href="https://www.google.com/maps" rel="noopener">Abrir en Google Maps</a></div>
     </div>
   </div>
@@ -352,7 +420,7 @@ document.documentElement.setAttribute("data-theme",t)})();
         </div>
       </div>
       <div>
-        <h4>Contacto</h4>
+        <h2>Contacto</h2>
         <ul>
           <li><a data-link="fijo" href="tel:+34965553036" data-d="telefonoFijo.texto">965 55 30 36</a></li>
           <li><a data-link="movil" href="tel:+34625121789" data-d="movil.texto">625 12 17 89</a></li>
@@ -361,11 +429,11 @@ document.documentElement.setAttribute("data-theme",t)})();
         </ul>
       </div>
       <div>
-        <h4>Zona de actuación</h4>
+        <h2>Zona de actuación</h2>
         <ul><li>Ibi</li><li>Alcoy</li><li>Castalla</li><li>Onil</li><li>Cocentaina</li></ul>
       </div>
       <div>
-        <h4>Legal</h4>
+        <h2>Legal</h2>
         <ul>
           <li><a href="legal/aviso-legal.html">Aviso legal</a></li>
           <li><a href="legal/privacidad.html">Política de privacidad</a></li>
@@ -380,7 +448,7 @@ document.documentElement.setAttribute("data-theme",t)})();
 <a class="wa-float" data-link="wa" href="https://wa.me/34625121789" aria-label="Escribir por WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
 
 <noscript><p style="padding:1rem;text-align:center;background:#fff3c4;color:#222">Algunas funciones (galería, filtros, datos de contacto actualizados) necesitan JavaScript. Teléfono: 965 55 30 36 · WhatsApp: 625 12 17 89 · troquelesdeves@gmail.com</p></noscript>
-<script src="datos.js"></script>
-<script src="assets/js/app.js"></script>
+<script src="datos.js?v=4"></script>
+<script src="assets/js/app.js?v=4"></script>
 </body>
 </html>
